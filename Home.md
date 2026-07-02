@@ -1,5 +1,7 @@
 # Farming 2：浏览器里的 Codex / Claude Code 远程工作台
 
+English version: [Farming 2: A Codex / Claude Code Remote Workbench in Your Browser](Home-English)
+
 项目开源地址：[farming](https://github.com/zhuwenzhuang/farming)
 
 安装包下载地址：[farming releases](https://github.com/zhuwenzhuang/farming/releases/tag/v2.0.5)。
