@@ -112,7 +112,7 @@ Farming 控制的是目标机器上的真实 terminal 和 agent 进程，适合�
 
 Farming 2 和 Farming 1 一样，把“产品皮肤”和“后端能力”分开：皮肤负责组织体验，统一后端负责真正的远端能力。Farming Code 是当前默认皮肤。
 
-<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/37029746-feba-4926-bfbd-06770980200a" />
+<img width="1672" height="741" alt="image" src="https://github.com/user-attachments/assets/37029746-feba-4926-bfbd-06770980200a" />
 
 
 这个结构的好处是：皮肤可以变化，但 terminal、agent 生命周期、文件、git、usage、安全认证这些核心能力只维护一套。Farming Code 只是把这套能力组织成 Codex / Claude Code 远程工作台；其它皮肤可以用同一个后端做不同的任务组织方式。
