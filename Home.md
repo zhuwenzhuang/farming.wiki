@@ -1,140 +1,171 @@
-# Farming 2：浏览器里的 Codex / Claude Code 远程工作台
+# Farming 2：把 Coding Agent 的真实工作现场放进浏览器
 
-English version: [Farming 2: A Codex / Claude Code Remote Workbench in Your Browser](English)
+English version: [Farming 2: A Browser Workbench for AI Coding Agents](English)
 
-项目开源地址：[farming](https://github.com/zhuwenzhuang/farming)
-
-安装包下载地址：[farming releases](https://github.com/zhuwenzhuang/farming/releases/tag/v2.0.5)。
-
-Linux 下依赖 [glibc 2.28](https://github.com/liuliping0315/glibc2.28_for_CentOS7.git) 以上。
-
-![Farming](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/public/farming-2/images/avatar-watercolor-v1-bee-garden.png)
-
----
-
-如果你已经开始把真实开发任务交给 Codex 或 Claude Code，很快会遇到一个具体问题：工作现场被拆散了。
-
-agent 跑在 SSH terminal 里，代码在 IDE 里，状态要去另一个窗口看；长任务跑在远程 Linux 开发机上，本地电脑一合盖，agent 就停止了。手机上想看一眼进度，让任务继续，总是得保持笔记本电脑打开的状态。
-
-**Farming 2 做的事很直接：把远程 terminal、Codex / Claude Code、项目文件、搜索、轻量编辑、git blame 等放进同一个浏览器工作台。部署在远端机器，让注意力聚焦，让长任务 Coding Agent 持续常驻。**
-
-![Farming Code workspace](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/01-code-workspace.png)
-
-## 它适合解决什么问题
-
-把任务交给 agent 后，人最常做的是这些动作：
-
-- 看 agent 是在运行、等待输入，还是已经完成；
-- 打开 agent 提到的文件，快速核对几行代码；
-- 搜一下相关文件或关键词；
-- 看一眼 git blame，判断这段代码从哪来；
-- 发一句 follow-up，把任务拉回正确方向；
-- 关闭电脑后，从手机上看进度或补一句输入。
-
-Farming 2 把这些动作收进一个远程工作台。agent、shell、项目文件和 git 状态都留在开发机上继续运行；桌面或手机浏览器只是重新进入现场的入口。你可以简单地将 Farming 部署在服务器上，就拥有和桌面端 Codex 类似的多 Agent 管理体验，以及轻量级 VS Code 编辑器的能力。
-
-## 核心能力
-
-### 1. 从浏览器启动真实 Agent
-
-Farming 可以从浏览器启动 Codex、Claude Code、bash 和 zsh。命令仍然跑在开发机上，浏览器负责展示和控制。
-
-![Start agent picker](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/02-start-agent-picker.png)
-
-启动时选择 workspace，Farming 会把这个 session 放进同一个工作台。
-
-![Start agent workspace](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/03-start-agent-workspace.png)
-
-目标机器上需要提前安装并登录 Codex / Claude Code，确保在普通 SSH shell 中可以直接运行 `codex` 或 `claude`。
-
-在历史记录里，可以选择本机曾经运行过的 Agent 继续，不再需要记忆 resume id。
-
-### 2. Terminal、文件、状态在一个页面里
-
-Farming Code 的主界面把 live terminal、项目文件、agent 列表、composer 和 usage 状态放在一起。
-
-以前 agent 输出一个 `path:line`，你要切 IDE 手动找文件；现在可以直接在工作台里打开、搜索、查看和轻量编辑。
-
-### 3. 文件、搜索、编辑和 Git Blame
-
-Farming 2 提供项目文件树、文件搜索、Monaco 编辑器和 git blame。它覆盖的是监督 agent 时的高频介入动作：看文件、查行号、搜代码、做小修改、确认一行代码的来源。
-
-![Files editor blame](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/04-files-editor-blame.png)
-
-### 4. 手机端回到现场
-
-手机端适合离开电脑后看进度、切 session、启动一个简单 shell，或者给正在跑的 agent 发一句短输入。
-
-项目、agents、文件和搜索放在抽屉里，主区域一次聚焦一个 terminal 或文件视图。
-
-![Mobile agent chat](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.jpg)
-
-![Mobile files sidebar](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/06-mobile-files-sidebar.jpg)
-
-### 5. Main Agent
-
-Main Agent 仍然有 Farming 1 中协助观测其他 Agent、总结各个 Agent 的行为历史、启动多个 Farming Agent 协作执行功能的能力。
-
-未来 Main Agent 是否能发挥更大的作用，成为任务分配的主要入口，还需要进一步在 Hive 皮肤中考虑。
-
-## 一分钟上手
-
-把 Farming 放到已经能运行 Codex / Claude Code 的 Linux 开发机上：
+[开源仓库](https://github.com/zhuwenzhuang/farming) · [安装与发布](https://github.com/zhuwenzhuang/farming/releases) · [完整产品文档](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
 ```bash
-chmod +x farming
-./farming daemon
+npm install --global farming-code
+farming daemon
 ```
 
-启动后会打印一个浏览器 URL：
+![Farming Code](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/01-code-workspace.png)
+
+如果你已经把真实开发任务交给 Codex、Claude Code、OpenCode 或 Qoder，很快会发现问题不再是“Agent 会不会写代码”，而是：
+
+- 哪个 Agent 正在跑，哪个在等你，哪个已经偏离目标？
+- 结果、推理过程、终端、文件和 Git 变化为什么散落在不同窗口？
+- 长任务放到开发机上之后，怎样从另一台电脑或手机回到同一个现场？
+- CLI 很强，但我能不能按自己的工作方式重新组织它，而不是接受固定的聊天列表？
+
+**Farming 是一个开源的浏览器 AI Coding Agent 工作台。** Agent、PTY、代码和 Git 状态仍然运行在你的开发机上；浏览器负责把结构化对话、真实终端、项目文件、Review、History、运行时控制和机器状态组织成一个可以持续返回的工作现场。
+
+它不是把 Terminal 截图搬到网页里，也不是把所有 Provider 压成同一种聊天协议。Farming 保留 CLI 的真实能力，同时提供适合人监督、介入和复盘的界面。
+
+## 两套界面，同一个正在运行的 Agent
+
+### Farming Code：理解任务，随时介入
+
+Code 是默认工作台。它让最终结果保持突出，计划、推理、Tool Call、权限请求、Child Session、内嵌终端和精确 Patch 则按需展开，并保留原始顺序。
+
+![展开 Agent 过程](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/11-code-agent-process.png)
+
+适合：长对话、查看文件、小范围编辑、Diff / Blame，以及围绕同一个修改进行多轮 Review。
+
+### Farming CRT：像控制室一样观察多个 Agent
+
+CRT 是完整的键盘优先界面，不是只读旧皮肤。Agent 占据稳定的控制室格位，可以直接打开结构化 Chat 或真实 Terminal，也能使用 Search、History、Billing 和显示设置。
+
+![Farming CRT 控制室](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/01-crt-dashboard.png)
+
+适合：同时观察多个 Agent、以终端输出为主要信号、偏爱键盘操作，或者只是喜欢一个有生命感的复古 CRT 工作空间。
+
+Code 与 CRT 连接同一套 Backend Session。切换界面不会重启或复制 Agent。
+
+## 真实 Chat，也是真实 Terminal
+
+Codex、Claude Code、OpenCode 和 Qoder 的结构化 Chat 使用 ACP。历史回放与实时事件进入同一条有序 Entry Stream；前端可以把过程折叠给人看，但展开后仍能看到真实工具细节。
+
+![Farming CRT 结构化 Chat](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/02-crt-structured-chat.png)
+
+需要精确 CLI 行为时，可以进入 xterm.js 渲染的原生 PTY：ANSI、全屏 TUI、IME、选择复制、滚动历史和快捷键都保留。
+
+![Farming Code 原生 Terminal](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/12-code-terminal-session.png)
+
+Chat / Terminal 是真正的 Runtime 切换，不是换一个展示主题。Farming 会在 ACP 和 PTY 之间重启 Agent，并在 Provider Identity 存在时恢复同一个 Session；已经产生 Terminal 输入的会话绝不会因为缺少 Resume Identity 而静默丢失。
+
+## 运行中的模型和权限也可以调整
+
+Farming 根据当前 Runtime 报告的 Capability 显示控制。兼容的 Codex 模型家族可以通过一个紧凑矩阵选择 Model Variant 与 Reasoning，独立控制 Ultra、Fast 和 Approval Mode。
+
+![实时模型控制](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/07-live-model-controls.png)
+
+Advanced 可以切换成逐级选择方式，而且不会重置当前 Profile。原生 Terminal 中的新设置会在下一条消息之前送入当前 CLI 工作流，不只是修改未来的启动默认值。
+
+## 文件、Git 和 Review 都围绕同一个任务
+
+每个 Project Agent 都可以打开自己的文件树、Open Editors、Path / Content Search、Git Changes 和 Review。中央编辑器使用 Monaco，支持文本编辑、Markdown / 图片预览、Diff 和 Blame。
+
+![文件与 Blame](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/04-files-editor-blame.png)
+
+Review 把工作看作一个持续演进的 Change，而不是把每次 Agent 回复都当作无关的新修改。Comparison、Finding、Inline Comment 和 Reviewed State 绑定到具体 Revision，因此第二轮 Review 可以直接回答“这次真正改了什么”。
+
+![Farming Review](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/10-review-workflow.png)
+
+## 找回现场，而不是记 Resume ID
+
+Search 可以找到当前 Project / Agent，也会检索可恢复的 Codex、Claude Code、OpenCode 和 Qoder Session。History 合并 Farming Run、已归档 Agent 和尚未被 Live Agent 占用的 Provider Session，并按 Identity 去重。
+
+![完整 History](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/08-history-search.png)
+
+离开页面不会终止 Agent。独立 Native PTY Host 可以在 Farming Server 重启时继续持有真实 Terminal；浏览器回来后重新连接并恢复屏幕状态。
+
+## Usage 和运行状态不是装饰
+
+Code 保留紧凑的 Usage、Context、Quota、CPU / MEM 信号。CRT Billing 提供两种操作视图：
+
+- **Days**：120 天 Token History、52 周活跃度、小时曲线和 Provider Share；
+- **Live**：60 分钟 Token Rate Oscilloscope、Provider Channel、Quota Window 和 Reset Time。
+
+![CRT Live Billing](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/07-crt-billing-live.png)
+
+这些是 Provider 本地数据能够支持的 Processed Token Telemetry，不伪装成账单；缺少字段时会明确显示不可用。
+
+## 桌面工作，手机回来看看
+
+手机端一次聚焦一个 Chat、Terminal 或 File，Project 导航进入 Drawer。它适合检查进度、切换 Agent、读结果或补一句短输入，而不是把桌面 IDE 硬塞进窄屏幕。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.jpg" alt="Farming Code 手机 Chat" width="320">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/09-crt-mobile-dashboard.jpg" alt="Farming CRT 手机控制室" width="320">
+</p>
+
+## 支持哪些 Agent
+
+| Agent | 结构化 Chat | 原生 Terminal | History / Resume |
+| --- | --- | --- | --- |
+| Codex | ACP | ✓ | ✓ |
+| Claude Code | ACP | ✓ | ✓ |
+| OpenCode | ACP | ✓ | ✓ |
+| Qoder | ACP | ✓ | ✓ |
+| Qwen Code / Aider / GitHub Copilot CLI / Amazon Q | — | ✓ | 取决于 CLI |
+| bash / zsh | — | ✓ | 无 Provider Resume |
+
+Farming 会发现开发机上实际可用的 CLI，不替代它们的安装、登录或账号配置。
+
+## 为什么它适合喜欢定制工具的开发者
+
+Farming 的产品皮肤和后端能力是分离的：
 
 ```text
-http://linux-host:6694/farming?token=随机生成的俳句口令
+Farming Code / Farming CRT
+        React + Vite + Monaco + xterm.js
+                         │
+              HTTP / WebSocket
+                         │
+ Express + Agent Manager + Session Providers
+                         │
+       Native PTY Host + Coding Agent CLIs
 ```
 
-打开 URL，点击 `New Agent`，选择 `Codex` / `Claude Code` / `bash` / `zsh`，填入 workspace，就能进入远程工作台。
+这意味着你可以把它当作成品使用，也可以把它当作自己的 Agent 工作台起点：
 
-Linux app bundle：
+- 不喜欢聊天列表，可以重新设计任务、注意力和导航方式；
+- 喜欢 Terminal，可以围绕 PTY 与键盘工作流继续扩展；
+- 有自己的 Provider 或 Agent CLI，可以接入结构化 Session 或 Terminal 路径；
+- 想做新的视觉语言，可以新增 Skin，而不用重写 Agent 生命周期、History、文件、Git 和认证。
+
+Code 与 CRT 本身就是同一 Backend 上两种完全不同体验的证明。项目使用 MIT License，欢迎提交 Issue、PR，或直接 Fork 出更符合自己工作习惯的版本。
+
+## 一分钟开始
+
+前提：Node.js 22+，并且至少一个 Coding Agent CLI 已经能在普通 Shell 中运行。
 
 ```bash
-tar -xzf farming-2.tar.gz
-cd farming-2
-./farming
+npm install --global farming-code
+farming daemon
 ```
 
-## 安全与部署边界
+启动日志会打印带 Token 的 URL。打开它，选择 **New Agent**、Agent、Workspace，以及 Chat 或 Terminal，就可以把一个真实小任务交给它。
 
-Farming 控制的是目标机器上的真实 terminal 和 agent 进程，适合部署在可信开发机和可信网络中。
+常用命令：
 
-默认启动会生成随机 token，同时保护 HTTP 页面和 WebSocket 连接。中文时区默认生成中文俳句式口令，比长十六进制串更容易复制。
-
-需要跨网络访问时，建议叠加 VPN、SSH tunnel、HTTPS 反向代理或网络 ACL。
-
-## 技术架构
-
-Farming 2 和 Farming 1 一样，把“产品皮肤”和“后端能力”分开：皮肤负责组织体验，统一后端负责真正的远端能力。Farming Code 是当前默认皮肤。
-
-<img width="1672" height="741" alt="image" src="https://github.com/user-attachments/assets/37029746-feba-4926-bfbd-06770980200a" />
-
-
-这个结构的好处是：皮肤可以变化，但 terminal、agent 生命周期、文件、git、usage、安全认证这些核心能力只维护一套。Farming Code 只是把这套能力组织成 Codex / Claude Code 远程工作台；其它皮肤可以用同一个后端做不同的任务组织方式。
-
-## 为什么值得试
-
-在代码主要放在远端 Linux 开发机上的场景里，Farming 2 提供了一个新的选择。
-
-传统 terminal 工具可以连到远端机器，但更像一条原始通道：能跑命令，能看输出，管理多个 agent、文件、状态和历史时会比较粗糙。
-
-Mac 本地的 Coding Agent App 体验更完整，但操作远端代码时通常要隔着一层 SSH 命令。agent 不是直接站在代码现场工作，而是像“带着望远镜”看远端机器：能做事，但文件、终端、状态和上下文之间总隔着一层，Agent 能力与本地直接操作相比会下降。
-
-Farming 2 的思路是把 Agent Web UI 直接放在远端开发机旁边：
-
-```text
-代码和 agent 在远端机器上运行
-Farming 在同一台机器上管理 terminal、文件和状态
-桌面或手机浏览器只是进入这个远端现场
+```bash
+farming status
+farming url
+farming logs
+farming stop
 ```
 
-所以它不是替代所有 terminal 或本地 Agent App，而是在远端开发占主导的场景里，给 Codex / Claude Code 一个更贴近代码现场的 Web UI。
+Farming 控制开发机上的真实进程和代码，请部署在可信机器与可信网络中；跨越不可信网络时叠加 VPN、SSH Tunnel、HTTPS Reverse Proxy 或等价访问控制。
 
-如果你已经在开发机上使用 Codex 或 Claude Code，可以拿一个真实小任务试试：让 agent 跑在远端机器上，然后用 Farming 观察输出、检查文件、看 blame、补一句输入。这个体验是否更自然，比任何口号都更容易判断。
+## 从哪里继续
+
+- [Farming Code 完整指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md)
+- [Farming CRT 完整指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md)
+- [跨界面能力总览](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.zh_cn.md)
+- [手机端指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/mobile-guide.zh_cn.md)
+- [贡献指南](https://github.com/zhuwenzhuang/farming/blob/main/CONTRIBUTING.zh_cn.md)
+
+如果你对现有 AI Coding 工具的界面、远程能力或可定制性并不满意，最好的判断方式不是看更多口号：拿一个真实的小任务，用 Farming 跑一遍，然后改掉那个最不符合你工作习惯的地方。

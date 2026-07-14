@@ -1,139 +1,171 @@
-# Farming 2: A Codex / Claude Code Remote Workbench in Your Browser
+# Farming 2: Put The Real AI Coding Work Site In Your Browser
 
-中文版本：[Farming 2：浏览器里的 Codex / Claude Code 远程工作台](Home)
+中文版本：[Farming 2：把 Coding Agent 的真实工作现场放进浏览器](Home)
 
-Open source repository: [farming](https://github.com/zhuwenzhuang/farming)
-
-Downloads: [Farming releases](https://github.com/zhuwenzhuang/farming/releases/tag/v2.0.5)
-
-On Linux, Farming requires [glibc 2.28](https://github.com/liuliping0315/glibc2.28_for_CentOS7.git) or newer.
-
-![Farming](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/public/farming-2/images/avatar-watercolor-v1-bee-garden.png)
-
----
-
-If you already hand real development work to Codex or Claude Code, you quickly run into a very practical problem: the work site gets split apart.
-
-The agent runs in an SSH terminal, code lives in an IDE, status sits in another window, and long-running tasks on a remote Linux development machine stop feeling connected to the laptop or phone you are actually using. When you step away from the desk, checking progress or sending one short follow-up becomes harder than it should be.
-
-**Farming 2 has a direct goal: put remote terminals, Codex / Claude Code, project files, search, lightweight editing, git blame, usage signals, and machine status into one browser workbench. Deploy it on the remote machine, keep coding agents alive there, and let the human re-enter the live work site from desktop or mobile.**
-
-![Farming Code workspace](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/01-code-workspace.png)
-
-## What It Helps With
-
-After assigning a task to an agent, the human usually needs to:
-
-- see whether the agent is running, waiting, stale, or finished;
-- open files mentioned by the agent and inspect a few lines;
-- search for related files or symbols;
-- check git blame to understand where a line came from;
-- send one follow-up to steer the task back on track;
-- close the laptop and later check progress from a phone.
-
-Farming 2 pulls those actions into a single remote workbench. Agents, shells, files, and git state stay on the development machine; the desktop or mobile browser is only the entry point. You can think of it as a multi-agent management experience similar to desktop Codex, combined with a lightweight VS Code-style file and editor surface.
-
-## Core Capabilities
-
-### 1. Start Real Agents From The Browser
-
-Farming can start Codex, Claude Code, bash, and zsh sessions from the browser. The commands still run on the development machine; the browser handles viewing and control.
-
-![Start agent picker](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/02-start-agent-picker.png)
-
-When starting a session, choose a workspace and Farming places that session into the same project workbench.
-
-![Start agent workspace](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/03-start-agent-workspace.png)
-
-The target machine should already have Codex / Claude Code installed and logged in, so `codex` or `claude` works from a normal SSH shell.
-
-Session history lets you resume agents that already ran on the machine without memorizing resume IDs.
-
-### 2. Terminal, Files, And State In One Page
-
-The Farming Code skin places live terminals, project files, agent lists, the composer, usage signals, and machine status together.
-
-Before Farming, when an agent printed `path:line`, you usually switched to an IDE and found the file manually. In Farming, you can open, search, inspect, and lightly edit from the same workbench.
-
-### 3. Files, Search, Editor, And Git Blame
-
-Farming 2 includes a project file tree, file search, a Monaco editor, git diff, and git blame. The intent is not to replace a full IDE. It covers the high-frequency intervention loop while supervising agents: inspect files, jump to a line, search code, make a small edit, and understand who last changed a line.
-
-![Files editor blame](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/04-files-editor-blame.png)
-
-### 4. Mobile Access To The Same Work Site
-
-The mobile view is meant for checking progress, switching sessions, starting a simple shell, or sending a short input while away from the desk.
-
-Projects, agents, files, and search live in a drawer; the main area focuses on one terminal or file view at a time.
-
-![Mobile agent chat](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.jpg)
-
-![Mobile files sidebar](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/06-mobile-files-sidebar.jpg)
-
-### 5. Main Agent
-
-Farming keeps the longer-term Main Agent idea from Farming 1: a supervising agent can observe other agents, summarize activity, and coordinate multiple Farming agents when useful.
-
-Whether Main Agent becomes the main task entry point still needs further exploration, especially in the Hive skin.
-
-## One-Minute Start
-
-Put Farming on a Linux development machine where Codex / Claude Code already works:
+[Open-source repository](https://github.com/zhuwenzhuang/farming) · [Install and releases](https://github.com/zhuwenzhuang/farming/releases) · [Full product documentation](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
 ```bash
-chmod +x farming
-./farming daemon
+npm install --global farming-code
+farming daemon
 ```
 
-The startup log prints a browser URL:
+![Farming Code](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/01-code-workspace.png)
+
+Once real development work moves into Codex, Claude Code, OpenCode, or Qoder, the hard question stops being “can the Agent write code?” It becomes:
+
+- Which Agent is still running, which one needs you, and which one drifted from the goal?
+- Why are the result, reasoning, terminal, files, and Git state spread across different windows?
+- After a long task moves onto a development host, how do you return to the same live work site from another computer or a phone?
+- The CLI is powerful, but can you reorganize it around your own workflow instead of accepting a fixed list of chats?
+
+**Farming is an open-source browser workbench for AI coding agents.** Agents, PTYs, code, and Git state keep running on your development machine. The browser organizes structured conversations, real terminals, project files, Review, History, runtime controls, and machine state into one place you can keep returning to.
+
+It does not turn a Terminal screenshot into a web page, and it does not flatten every provider into one invented chat protocol. Farming preserves the real CLI while adding an interface designed for human supervision, intervention, and review.
+
+## Two Interfaces, The Same Running Agent
+
+### Farming Code: understand the task and intervene
+
+Code is the default workbench. The result stays prominent while plans, reasoning, tool calls, permission requests, child sessions, embedded terminals, and exact patches remain expandable in their original order.
+
+![Expanded Agent process](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/11-code-agent-process.png)
+
+Use it for long follow-ups, project files, focused edits, Diff / Blame, and multi-round Review of one evolving change.
+
+### Farming CRT: observe Agents like a control room
+
+CRT is a complete keyboard-first interface, not a read-only legacy skin. Agents occupy stable control-room bays and open directly into structured Chat or a real Terminal, with Search, History, Billing, and display controls.
+
+![Farming CRT control room](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/01-crt-dashboard.png)
+
+Use it when several Agents are active, terminal output is the main signal, keyboard control matters, or you simply want a living retro-CRT workspace.
+
+Code and CRT connect to the same backend sessions. Switching interfaces does not restart or duplicate an Agent.
+
+## Real Chat And A Real Terminal
+
+Structured Chat for Codex, Claude Code, OpenCode, and Qoder uses ACP. History replay and live events enter the same ordered entry stream. The frontend may fold process detail for human attention, but expanding it preserves the actual order and tool evidence.
+
+![Structured Chat in Farming CRT](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/02-crt-structured-chat.png)
+
+When exact CLI behavior matters, open the native PTY rendered with xterm.js. ANSI, full-screen TUIs, IME, selection and copy, scrollback, and shortcuts stay intact.
+
+![Native Terminal in Farming Code](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/12-code-terminal-session.png)
+
+Chat / Terminal is a real runtime switch, not a presentation toggle. Farming restarts the Agent between ACP and PTY and resumes the same provider session when its identity exists. A Terminal that already received user input is never silently discarded because a resume identity is missing.
+
+## Change Live Models And Permissions
+
+Farming renders the capabilities reported by the active runtime. Compatible Codex model families expose a compact matrix for model variant and reasoning, with separate Ultra, Fast, and approval controls.
+
+![Live model controls](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/07-live-model-controls.png)
+
+Advanced changes the selection method without resetting the active profile. In a native Terminal, the new setting is sent into the current CLI workflow before the next message instead of becoming only a future launch default.
+
+## Files, Git, And Review Around One Task
+
+Each project Agent can open its file tree, Open Editors, path and content search, Git Changes, and Review. The central Monaco editor supports text editing, Markdown and image preview, Diff, and Blame.
+
+![Files and Blame](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/04-files-editor-blame.png)
+
+Review treats the work as one evolving change instead of unrelated edits produced by separate Agent turns. Comparisons, findings, inline comments, and reviewed state stay attached to concrete revisions, so the second review round can answer “what actually changed?”
+
+![Farming Review](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/10-review-workflow.png)
+
+## Return To Work Without Memorizing Resume IDs
+
+Search finds current projects and Agents, then adds resumable Codex, Claude Code, OpenCode, and Qoder sessions. History combines Farming runs, archived Agents, and provider sessions not claimed by a live Agent, deduplicated by identity.
+
+![Complete History](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/08-history-search.png)
+
+Leaving the page does not stop an Agent. A separate native PTY host can keep real terminals alive while the Farming server restarts; the browser reconnects and restores screen state when you return.
+
+## Usage And Runtime State Are Operational Signals
+
+Code keeps Usage, Context, Quota, CPU, and memory signals compact. CRT Billing provides two operational views:
+
+- **Days**: 120-day token history, a 52-week activity view, hourly curves, and provider share;
+- **Live**: a 60-minute token-rate oscilloscope, provider channels, quota windows, and reset timing.
+
+![CRT Live Billing](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/07-crt-billing-live.png)
+
+These are processed-token telemetry views supported by local provider data, not invoices. Missing fields are shown as unavailable rather than guessed.
+
+## Work On Desktop, Check In From A Phone
+
+Mobile focuses one Chat, Terminal, or File at a time and moves project navigation into a drawer. It is designed for checking progress, switching Agents, reading a result, or sending a short intervention—not for squeezing a desktop IDE into a narrow screen.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.jpg" alt="Farming Code mobile Chat" width="320">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/09-crt-mobile-dashboard.jpg" alt="Farming CRT mobile dashboard" width="320">
+</p>
+
+## Supported Agent Paths
+
+| Agent | Structured Chat | Native Terminal | History / resume |
+| --- | --- | --- | --- |
+| Codex | ACP | Yes | Yes |
+| Claude Code | ACP | Yes | Yes |
+| OpenCode | ACP | Yes | Yes |
+| Qoder | ACP | Yes | Yes |
+| Qwen Code / Aider / GitHub Copilot CLI / Amazon Q | — | Yes | CLI-dependent |
+| bash / zsh | — | Yes | No provider resume |
+
+Farming discovers CLIs that actually exist on the host. It does not replace their installation, login, or account configuration.
+
+## Built For Developers Who Customize Their Tools
+
+Farming separates product skins from backend capabilities:
 
 ```text
-http://linux-host:6694/farming?token=random-readable-passphrase
+Farming Code / Farming CRT
+        React + Vite + Monaco + xterm.js
+                         │
+              HTTP / WebSocket
+                         │
+ Express + Agent Manager + Session Providers
+                         │
+       Native PTY Host + Coding Agent CLIs
 ```
 
-Open the URL, click `New Agent`, choose `Codex` / `Claude Code` / `bash` / `zsh`, fill in the workspace, and enter the remote workbench.
+Use it as a finished workbench, or as the starting point for your own:
 
-Linux app bundle:
+- replace the chat-list metaphor with your own task and attention model;
+- extend terminal-first and keyboard workflows around the native PTY;
+- connect your own provider or Agent CLI through a structured session or terminal path;
+- build another visual skin without rewriting Agent lifecycle, History, files, Git, and authentication.
+
+Code and CRT are already proof that one backend can support two radically different experiences. Farming uses the MIT License. Issues, pull requests, forks, and opinionated personal versions are welcome.
+
+## Start In One Minute
+
+Prerequisites: Node.js 22+ and at least one coding-agent CLI that already works in a normal shell.
 
 ```bash
-tar -xzf farming-2.tar.gz
-cd farming-2
-./farming
+npm install --global farming-code
+farming daemon
 ```
 
-## Security And Deployment Boundary
+The startup log prints a token-authenticated URL. Open it, choose **New Agent**, an Agent, a workspace, and Chat or Terminal, then give it one real task.
 
-Farming controls real terminals and agent processes on the target machine. It is designed for trusted development machines and trusted networks.
+Useful commands:
 
-By default, Farming generates a random startup token that protects both HTTP pages and WebSocket connections. In Chinese time zones, the token defaults to a Chinese haiku-style passphrase, which is easier to copy than a long hexadecimal secret.
-
-For cross-network access, use an additional layer such as VPN, SSH tunnel, HTTPS reverse proxy, or network ACLs.
-
-## Architecture
-
-Farming 2, like Farming 1, separates product skins from backend capabilities. Skins organize the experience; the shared backend owns the real remote capabilities. Farming Code is the current default skin.
-
-<img width="1672" height="741" alt="Farming 2 architecture" src="https://github.com/user-attachments/assets/37029746-feba-4926-bfbd-06770980200a" />
-
-This structure keeps the core stable while allowing product skins to change. Terminal IO, agent lifecycle, files, git, usage collection, and token auth are maintained once. Farming Code organizes those capabilities into a Codex / Claude Code remote workbench; other skins can reuse the same backend for different task workflows.
-
-## Why It Is Worth Trying
-
-For teams whose code mainly lives on remote Linux development machines, Farming 2 offers a different shape of workflow.
-
-Traditional terminal tools connect to the remote machine, but they are still raw channels. They can run commands and show output, but managing multiple agents, files, state, and history quickly becomes rough.
-
-Local coding-agent apps on macOS can feel more complete, but when they operate remote code through SSH, the agent is not truly standing next to the code. Files, terminal state, and project context are still one layer away.
-
-Farming 2 puts the Agent Web UI beside the remote code:
-
-```text
-Code and agents run on the remote machine
-Farming manages terminals, files, and state on that same machine
-Desktop or mobile browsers re-enter that live remote work site
+```bash
+farming status
+farming url
+farming logs
+farming stop
 ```
 
-It is not trying to replace every terminal or every local agent app. It gives Codex / Claude Code a more natural Web UI when remote development is the center of gravity.
+Farming controls real processes and source code on the host. Run it on a trusted development machine and network; add a VPN, SSH tunnel, HTTPS reverse proxy, or equivalent access control across untrusted boundaries.
 
-If you already use Codex or Claude Code on a development machine, try one real small task: let the agent run remotely, then use Farming to watch output, inspect files, check blame, and send one follow-up. The experience is easier to judge from that loop than from any slogan.
+## Continue From Here
+
+- [Complete Farming Code guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md)
+- [Complete Farming CRT guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md)
+- [Cross-interface capability overview](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.md)
+- [Mobile guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/mobile-guide.md)
+- [Contributing guide](https://github.com/zhuwenzhuang/farming/blob/main/CONTRIBUTING.md)
+
+If the interface, remote workflow, or customizability of today’s AI coding tools leaves you unsatisfied, the best test is not another slogan. Run one real task in Farming, then change the part that least resembles how you want to work.
