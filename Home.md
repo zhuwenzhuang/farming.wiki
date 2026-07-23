@@ -8,7 +8,7 @@ English version: [Farming 2: A Browser Workbench for AI Coding Agents](English)
 
 ## 60 秒开始
 
-前提：Node.js 22+，并且至少一个受支持的 Coding Agent CLI 已经安装、登录，能在普通 Shell 中运行。
+前提：Node.js 22.13 LTS（22.x）或 Node.js 24+，并且至少一个受支持的 Coding Agent CLI 已经安装、登录，能在普通 Shell 中运行。
 
 ```bash
 npm install --global farming-code@latest
@@ -60,6 +60,26 @@ Search 同时覆盖当前 Project、Live Agent 和可恢复的 Provider Session�
 
 [手机端指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/mobile-guide.zh_cn.md)
 
+## 了解本机 Agent 的 Token 活动
+
+Farming 从开发机上的 Codex、Claude Code 本地历史和 OpenCode Session Export 中读取 Processed Token 用量。Codex 与 Claude 的原始历史始终保持只读；Farming 只为这两类本地历史维护一份可自动重建的增量 SQLite Cache 和目录清单。OpenCode 不进入这份 Cache。三者最终汇总成按天、按小时的总量、Provider 构成、缓存占比、活跃日期和峰值。
+
+Processed Token 总量包含 Cache Read。这不是 Provider 账单，也不承诺等同于实际费用。它更适合回答“最近哪些天和哪些 Agent 最活跃”“上下文缓存占了多少”“一次异常峰值来自哪里”。第一次面对很大的 Codex/Claude 历史目录时会在后台逐步建立索引；之后只验证有界的一批目录和文件，并从已校验的字节位置继续。
+
+Farming Code 把它放在侧栏底部的 **Usage → Activity**：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/15-code-usage-activity.png" alt="Farming Code 的 52 周 Token 活动、小时分布和摘要" width="900">
+</p>
+
+Farming CRT 的 **Billing** 使用同一份用量结果，同时保留控制室式的日期详情、Provider Share、Quota Window 和实时 Channel：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/06-crt-billing-days.png" alt="Farming CRT 的 Token 热力图、选中日期详情和 Provider Channel" width="900">
+</p>
+
+[跨界面 Usage 数据说明](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.zh_cn.md) · [Farming Code Usage 指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md#理解本地-token-用量)
+
 ## 支持的 Agent
 
 | Agent | 结构化 Chat | 原生 Terminal | History / Resume |
@@ -86,10 +106,9 @@ Farming 控制开发机上的真实进程、终端和文件。默认安装使用
 
 ## 版本与下一步
 
-版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。如果已有 daemon 正在运行，手动升级时先停止旧进程：
+版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
 
 ```bash
-farming stop
 npm install --global farming-code@latest
 farming daemon
 ```

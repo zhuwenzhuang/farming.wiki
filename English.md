@@ -8,7 +8,7 @@
 
 ## Start in 60 Seconds
 
-Prerequisites: Node.js 22+ and at least one supported coding-agent CLI that is installed, signed in, and working in a normal shell.
+Prerequisites: Node.js 22.13 LTS (22.x) or Node.js 24+ and at least one supported coding-agent CLI that is installed, signed in, and working in a normal shell.
 
 ```bash
 npm install --global farming-code@latest
@@ -60,6 +60,26 @@ Phone and narrow desktop windows use the same compact layout, focusing one Chat,
 
 [Mobile guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/mobile-guide.md)
 
+## Understand Local Agent Token Activity
+
+Farming reads processed-token usage from local Codex and Claude Code history plus the OpenCode session export. The Codex and Claude source histories remain read-only; Farming keeps a disposable, incrementally rebuilt SQLite cache and directory census only for those two local-history sources. OpenCode does not enter that cache. The three sources are combined into fast daily and hourly totals, provider composition, cache share, active days, and peaks.
+
+Processed-token totals include cache reads. This is not a provider invoice and is not promised to equal billed cost. It is designed to answer questions such as “which days and Agents were most active,” “how much context came from cache,” and “where did an unusual peak come from.” A very large Codex or Claude history directory is indexed progressively in the background on first use; later refreshes validate a bounded set of directories and files and resume changed files from verified byte positions.
+
+Farming Code exposes it under **Usage → Activity** at the bottom of the sidebar:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/15-code-usage-activity.png" alt="Farming Code 52-week token activity, hourly distribution, and summaries" width="900">
+</p>
+
+Farming CRT uses the same usage result in **Billing**, with control-room-style selected-day detail, provider shares, quota windows, and live channels:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/06-crt-billing-days.png" alt="Farming CRT token heatmap, selected-day detail, and provider channels" width="900">
+</p>
+
+[Cross-interface Usage data notes](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.md) · [Farming Code Usage guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md#understand-local-token-usage)
+
 ## Supported Agents
 
 | Agent | Structured Chat | Native Terminal | History / resume |
@@ -86,10 +106,9 @@ Farming controls real processes, terminals, and files on the development machine
 
 ## Releases and Next Steps
 
-Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For a manual upgrade while a daemon is already running, stop the old process first:
+Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
 
 ```bash
-farming stop
 npm install --global farming-code@latest
 farming daemon
 ```
