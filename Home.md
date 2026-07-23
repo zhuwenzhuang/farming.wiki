@@ -11,6 +11,24 @@ farming daemon
 
 ![Farming Code](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/01-code-workspace.png)
 
+## 最新发布：v2.2.16
+
+[Farming v2.2.16](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.16) 重点改善了手机与窄窗口体验，并收敛了结构化 Chat 与发行包的运行路径：
+
+- iPhone 与窄桌面窗口现在共用同一套紧凑布局，不再维护两套交互；
+- Chat 与 Terminal 的原生输入框修复了点击后无法输入、中文输入法、软键盘视口和多行增高问题；
+- Codex、Claude Code、OpenCode 与 Qoder 的结构化 Chat 统一使用 ACP 生命周期；
+- Terminal 重连、Resize 与多窗口恢复继续使用同一份权威屏幕状态；
+- npm 12 可以在禁用 Package Script 的情况下安装，Codex ACP 运行时由版本和 SHA-256 锁定。
+
+升级：
+
+```bash
+npm install --global farming-code@2.2.16 && farming daemon
+```
+
+[查看完整中英文发布说明与构建产物](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.16)
+
 如果你已经把真实开发任务交给 Codex、Claude Code、OpenCode 或 Qoder，很快会发现问题不再是“Agent 会不会写代码”，而是：
 
 - 哪个 Agent 正在跑，哪个在等你，哪个已经偏离目标？
@@ -70,8 +88,6 @@ Advanced 可以切换成逐级选择方式，而且不会重置当前 Profile。
 
 Review 把工作看作一个持续演进的 Change，而不是把每次 Agent 回复都当作无关的新修改。Comparison、Finding、Inline Comment 和 Reviewed State 绑定到具体 Revision，因此第二轮 Review 可以直接回答“这次真正改了什么”。
 
-![Farming Review](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/10-review-workflow.png)
-
 ## 找回现场，而不是记 Resume ID
 
 Search 可以找到当前 Project / Agent，也会检索可恢复的 Codex、Claude Code、OpenCode 和 Qoder Session。History 合并 Farming Run、已归档 Agent 和尚未被 Live Agent 占用的 Provider Session，并按 Identity 去重。
@@ -96,9 +112,7 @@ Code 保留紧凑的 Usage、Context、Quota、CPU / MEM 信号。CRT Billing �
 手机端一次聚焦一个 Chat、Terminal 或 File，Project 导航进入 Drawer。它适合检查进度、切换 Agent、读结果或补一句短输入，而不是把桌面 IDE 硬塞进窄屏幕。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.jpg" alt="Farming Code 手机 Chat" width="320">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/09-crt-mobile-dashboard.jpg" alt="Farming CRT 手机控制室" width="320">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.png" alt="Farming Code 手机 Chat" width="320">
 </p>
 
 ## 支持哪些 Agent

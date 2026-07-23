@@ -11,6 +11,24 @@ farming daemon
 
 ![Farming Code](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/01-code-workspace.png)
 
+## Latest Release: v2.2.16
+
+[Farming v2.2.16](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.16) focuses on reliable phone and narrow-window use while converging structured Chat and packaged runtime behavior:
+
+- iPhone and narrow desktop windows now share one compact layout instead of separate interaction models;
+- native Chat and Terminal input fixes cover click-to-type, IME, soft-keyboard viewport changes, and multiline growth;
+- structured Chat for Codex, Claude Code, OpenCode, and Qoder follows one ACP lifecycle;
+- Terminal reconnect, resize, and multi-view recovery preserve one authoritative screen state;
+- npm 12 can install with package scripts disabled, while the Codex ACP runtime is locked by version and SHA-256.
+
+Upgrade:
+
+```bash
+npm install --global farming-code@2.2.16 && farming daemon
+```
+
+[Read the complete release notes and download artifacts](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.16)
+
 Once real development work moves into Codex, Claude Code, OpenCode, or Qoder, the hard question stops being “can the Agent write code?” It becomes:
 
 - Which Agent is still running, which one needs you, and which one drifted from the goal?
@@ -70,8 +88,6 @@ Each project Agent can open its file tree, Open Editors, path and content search
 
 Review treats the work as one evolving change instead of unrelated edits produced by separate Agent turns. Comparisons, findings, inline comments, and reviewed state stay attached to concrete revisions, so the second review round can answer “what actually changed?”
 
-![Farming Review](https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/10-review-workflow.png)
-
 ## Return To Work Without Memorizing Resume IDs
 
 Search finds current projects and Agents, then adds resumable Codex, Claude Code, OpenCode, and Qoder sessions. History combines Farming runs, archived Agents, and provider sessions not claimed by a live Agent, deduplicated by identity.
@@ -96,9 +112,7 @@ These are processed-token telemetry views supported by local provider data, not 
 Mobile focuses one Chat, Terminal, or File at a time and moves project navigation into a drawer. It is designed for checking progress, switching Agents, reading a result, or sending a short intervention—not for squeezing a desktop IDE into a narrow screen.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.jpg" alt="Farming Code mobile Chat" width="320">
-  &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/09-crt-mobile-dashboard.jpg" alt="Farming CRT mobile dashboard" width="320">
+  <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.png" alt="Farming Code mobile Chat" width="320">
 </p>
 
 ## Supported Agent Paths
