@@ -2,7 +2,7 @@
 
 English version: [Farming 2: A Browser Workbench for AI Coding Agents](English)
 
-**Farming 是一个开源的远程 Web 工作台，用来在开发机上运行和监督 AI Coding Agent。** Agent、PTY、代码和 Git 状态留在你的开发机上；浏览器把结构化 Chat、真实 Terminal、Project Files、Review、History 和运行状态组织到同一个可以持续返回的工作现场。
+**Farming Code 是一个开源、自托管的浏览器工作区，用来在开发机上运行和监督 Codex、Claude Code、OpenCode 及其他 AI Coding Agent。** 它是 Farming 2 的默认界面；Agent、PTY、代码和 Git 状态留在你的开发机上，浏览器把结构化 Chat、真实 Terminal、Project Files、Review、History 和运行状态组织到同一个可以持续返回的工作现场。
 
 [开源仓库](https://github.com/zhuwenzhuang/farming) · [最新发布](https://github.com/zhuwenzhuang/farming/releases/latest) · [完整产品文档](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
@@ -41,7 +41,7 @@ Farming 保留各个 CLI 的真实能力，不把 Terminal 截图伪装成网页
 
 ## 围绕一个任务理解、介入和 Review
 
-1. **先读结构化结果。** Codex、Claude Code、OpenCode 和 Qoder 的结构化 Chat 保留有序的用户消息、Agent 结果与工具活动；过程可以折叠，但不会丢掉原始顺序和工具证据。
+1. **先读结构化结果。** Codex、Claude Code、OpenCode 和 Qoder 的结构化 Chat 保留有序的用户消息、Agent 结果与工具活动；过程可以折叠，但不会丢掉原始顺序和工具证据。Codex 协作活动会显示为具名的 `updated` / `finished` 时间线；点击事件会展开并聚焦对应的准确 Process 证据，但不会把内部协作事件伪装成独立可写 Agent。
 2. **需要时进入真实 Terminal。** xterm.js 渲染原生 PTY，保留 ANSI、全屏 TUI、IME、选择复制、滚动历史和快捷键。Chat / Terminal 是 Runtime 切换，不是展示主题。
 3. **回到代码证据。** Project Files 提供文件树、Path / Content Search、Monaco 轻量编辑、Git Changes、Diff 和 Blame。
 4. **对具体 Revision 做 Review。** 当前 Review 会分别捕获已跟踪和未跟踪的工作区修改，把 Inline Comment 与 Reviewed State 留在该 Snapshot 上，并可比较后续修复；跨多轮持续跟踪同一组 Finding 的体验仍在完善。
@@ -106,7 +106,9 @@ Farming 控制开发机上的真实进程、终端和文件。默认安装使用
 
 ## 版本与下一步
 
-版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
+版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。对于 npm 与 Bundle 更新，**设置 → 更新** 使用两阶段流程：先把新版本安装或下载并校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果 npm 目录切换失败，Farming 会恢复旧包。
+
+手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
 
 ```bash
 npm install --global farming-code@latest

@@ -2,7 +2,7 @@
 
 中文版本：[Farming 2：浏览器中的 AI Coding Agent 工作台](Home)
 
-**Farming is an open-source remote web workbench for running and supervising AI coding agents on a development machine.** Agents, PTYs, code, and Git state stay on that machine. The browser organizes structured Chat, real Terminals, Project Files, Review, History, and runtime signals into one work site you can keep returning to.
+**Farming Code is an open-source, self-hosted browser workspace for running and supervising Codex, Claude Code, OpenCode, and other AI coding agents on a development machine.** It is the default Farming 2 interface. Agents, PTYs, code, and Git state stay on that machine, while the browser organizes structured Chat, real Terminals, Project Files, Review, History, and runtime signals into one work site you can keep returning to.
 
 [Open-source repository](https://github.com/zhuwenzhuang/farming) · [Latest release](https://github.com/zhuwenzhuang/farming/releases/latest) · [Complete product documentation](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
@@ -41,7 +41,7 @@ Both interfaces connect to the same backend sessions. Switching between Code and
 
 ## Understand, Intervene, and Review One Task
 
-1. **Read the structured result first.** Structured Chat for Codex, Claude Code, OpenCode, and Qoder preserves ordered user messages, Agent results, and tool activity. Process detail can fold away without discarding original order or tool evidence.
+1. **Read the structured result first.** Structured Chat for Codex, Claude Code, OpenCode, and Qoder preserves ordered user messages, Agent results, and tool activity. Process detail can fold away without discarding original order or tool evidence. Codex collaboration activity appears as a named `updated` / `finished` timeline; selecting an event expands and focuses its exact Process evidence without presenting internal collaboration events as separate writable Agents.
 2. **Enter the real Terminal when needed.** A native PTY rendered with xterm.js preserves ANSI, full-screen TUIs, IME, selection and copy, scrollback, and shortcuts. Chat / Terminal is a runtime switch, not a presentation theme.
 3. **Return to code evidence.** Project Files provides a file tree, path and content search, light Monaco editing, Git Changes, Diff, and Blame.
 4. **Review a concrete revision.** The current Review flow captures tracked and untracked workspace changes separately, keeps inline comments and reviewed state with that snapshot, and can compare a later fix. Continuous tracking of the same findings across several review rounds is still being developed.
@@ -106,7 +106,9 @@ Farming controls real processes, terminals, and files on the development machine
 
 ## Releases and Next Steps
 
-Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
+Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For npm and Bundle updates, **Settings → Updates** uses a two-stage flow: **Prepare** installs or downloads and verifies the new version in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. If the npm directory switch fails, Farming restores the previous package.
+
+For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
 
 ```bash
 npm install --global farming-code@latest
