@@ -8,7 +8,7 @@ English version: [Farming 2: A Browser Workbench for AI Coding Agents](English)
 
 ## 60 秒开始
 
-前提：Node.js 22.13 LTS（22.x）或 Node.js 24+，并且至少一个受支持的 Coding Agent CLI 已经安装、登录，能在普通 Shell 中运行。
+前提：Node.js 22.13 LTS（22.x）或 Node.js 24+，以及至少一个可用的 Coding Agent 账号。Farming 可以在启动前准备版本精确的 Codex 与 Claude Code Executable；OpenCode、Qoder 和其他 Terminal Agent 仍需要对应 CLI 已安装。Provider 登录、凭证和账号配置始终由用户负责。
 
 ```bash
 npm install --global farming-code@latest
@@ -38,6 +38,16 @@ Farming 保留各个 CLI 的真实能力，不把 Terminal 截图伪装成网页
 两套界面连接同一批 Backend Session。切换 Code 与 CRT 不会重启或复制 Agent。
 
 [Farming Code 指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md) · [Farming CRT 指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md) · [跨界面能力总览](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.zh_cn.md)
+
+## 人和 Agent 共享同一个浏览器
+
+Browser Resource 让人和 Agent 在 Farming 中查看、操作同一个网页。进入 **插件 → 浏览器**，选择本机已经安装的 Chromium 系浏览器，或填写用户管理的回环 CDP Endpoint，再显式启用 Browser。Farming 会自动准备并校验版本锁定的 `agent-browser` Runtime，但不会下载 Chromium，也不会携带 Playwright、Puppeteer 或第二套 Raw CDP 自动化实现。
+
+使用本地来源时，同一 Project 的 Browser Resource 共享 Farming 拥有的浏览器进程、隔离 Profile、登录态和 Browser Session。使用外部 CDP 时，它们共享连接到外部 Owner 浏览器、Profile 和登录态的 Session；Farming 只拥有自己创建的标签页与连接。两种来源下，每个 Resource 都是独立可见的标签页。用户可以在 Viewer 中导航、点击、输入和滚动，Agent 则通过 `farming capabilities` 发现能力，并用 `farming browser` 完成结构化导航、交互、检查、调试和 Project 文件传输。Browser MCP 只在调用方明确配置时启用，不会自动挂到每个 Agent 上。
+
+Docker 内的 Chrome 也走同一条路径：由用户或 Agent 管理容器与浏览器，只把 CDP 通过安全 Tunnel 暴露到 Farming 机器的回环地址。Farming 不访问 Docker Socket、不选择镜像、不管理容器，也不会关闭外部浏览器进程。
+
+[Farming Browser Agent CLI](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/browser-agent-cli.zh_cn.md) · [连接外部 CDP](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/external-cdp-browser.zh_cn.md) · [插件与 Extension 模型](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/extension-model.zh_cn.md)
 
 ## 围绕一个任务理解、介入和 Review
 
@@ -91,7 +101,7 @@ Farming CRT 的 **Billing** 使用同一份用量结果，同时保留控制室�
 | Qwen Code / Aider / GitHub Copilot CLI / Amazon Q | — | ✓ | 取决于 CLI |
 | bash / zsh | — | ✓ | 无 Provider Resume |
 
-Farming 会发现开发机上实际可用的 CLI，不替代它们的安装、登录、凭证或 Provider 账号。
+Farming 会在启动前准备并校验版本精确的 Codex 与 Claude Code Executable，也会发现开发机上实际可用的其他 CLI。它不替代任何 Provider 的登录、凭证或账号配置，也不替代 OpenCode、Qoder 和其他 Terminal Agent 的 CLI 安装。
 
 ## 信任边界与远程访问
 
@@ -106,7 +116,7 @@ Farming 控制开发机上的真实进程、终端和文件。默认安装使用
 
 ## 版本与下一步
 
-版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。对于 npm 与 Bundle 更新，**设置 → 更新** 使用两阶段流程：先把新版本安装或下载并校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果 npm 目录切换失败，Farming 会恢复旧包。
+版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。对于 npm 与 Bundle 更新，**设置 → 更新** 使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。
 
 手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
 

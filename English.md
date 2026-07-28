@@ -8,7 +8,7 @@
 
 ## Start in 60 Seconds
 
-Prerequisites: Node.js 22.13 LTS (22.x) or Node.js 24+ and at least one supported coding-agent CLI that is installed, signed in, and working in a normal shell.
+Prerequisites: Node.js 22.13 LTS (22.x) or Node.js 24+ and at least one usable coding-agent account. Farming can prepare exact Codex and Claude Code executables before startup; OpenCode, Qoder, and other Terminal Agents still require their corresponding CLI to be installed. Provider login, credentials, and account configuration always remain the user's responsibility.
 
 ```bash
 npm install --global farming-code@latest
@@ -38,6 +38,16 @@ Farming preserves the real capabilities of each CLI. It does not disguise a Term
 Both interfaces connect to the same backend sessions. Switching between Code and CRT does not restart or duplicate an Agent.
 
 [Farming Code guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md) · [Farming CRT guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md) · [Cross-interface capability overview](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.md)
+
+## Share One Browser Between the Person and Agent
+
+Browser Resources let a person and Agent view and operate the same web page inside Farming. Open **Plugins → Browser**, select an installed Chromium-based system browser or enter a user-managed loopback CDP endpoint, then explicitly enable Browser. Farming automatically prepares and verifies a version-locked `agent-browser` runtime, but it does not download Chromium or ship Playwright, Puppeteer, or a second raw-CDP automation implementation.
+
+With a local source, Browser Resources in one Project share a Farming-owned browser process, isolated profile, login state, and Browser Session. With external CDP, they share a Session connected to the external owner's browser, profile, and login state; Farming owns only the tabs it creates and the connection. In both cases, each Resource remains a separately visible tab. The person can navigate, click, type, and scroll in the Viewer. The Agent discovers the capability with `farming capabilities`, then uses `farming browser` for structured navigation, interaction, inspection, debugging, and Project file transfer. Browser MCP is enabled only when a caller explicitly configures it and is not mounted into every Agent automatically.
+
+Chrome running in Docker uses the same path: the user or Agent owns the container and browser, and exposes CDP through a secure tunnel to a loopback address on the Farming machine. Farming does not access the Docker socket, select images, manage containers, or close an externally owned browser process.
+
+[Farming Browser for Agents](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/browser-agent-cli.md) · [Connect an external CDP browser](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/external-cdp-browser.md) · [Plugins and extension model](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/extension-model.md)
 
 ## Understand, Intervene, and Review One Task
 
@@ -91,7 +101,7 @@ Farming CRT uses the same usage result in **Billing**, with control-room-style s
 | Qwen Code / Aider / GitHub Copilot CLI / Amazon Q | — | Yes | CLI-dependent |
 | bash / zsh | — | Yes | No provider resume |
 
-Farming discovers CLIs that actually exist on the development machine. It does not replace their installation, login, credentials, or provider accounts.
+Farming prepares and verifies exact Codex and Claude Code executables before startup and discovers other CLIs that exist on the development machine. It does not replace provider login, credentials, or account configuration, and it does not replace installation of OpenCode, Qoder, or other Terminal Agent CLIs.
 
 ## Trust Boundary and Remote Access
 
@@ -106,7 +116,7 @@ Farming controls real processes, terminals, and files on the development machine
 
 ## Releases and Next Steps
 
-Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For npm and Bundle updates, **Settings → Updates** uses a two-stage flow: **Prepare** installs or downloads and verifies the new version in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. If the npm directory switch fails, Farming restores the previous package.
+Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For npm and Bundle updates, **Settings → Updates** uses a two-stage flow: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package.
 
 For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
 
