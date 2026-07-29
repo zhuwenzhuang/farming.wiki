@@ -37,11 +37,11 @@ Farming 保留各个 CLI 的真实能力，不把 Terminal 截图伪装成网页
 
 两套界面连接同一批 Backend Session。切换 Code 与 CRT 不会重启或复制 Agent。
 
-[Farming Code 指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md) · [Farming CRT 指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md) · [跨界面能力总览](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.zh_cn.md)
+[Farming Code 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md) · [Farming CRT 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md) · [跨界面能力总览](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.zh_cn.md)
 
 ## 人和 Agent 共享同一个浏览器
 
-Browser Resource 让人和 Agent 在 Farming 中查看、操作同一个网页。进入 **插件 → 浏览器**，选择本机已经安装的 Chromium 系浏览器，或填写用户管理的回环 CDP Endpoint，再显式启用 Browser。Farming 会自动准备并校验版本锁定的 `agent-browser` Runtime，但不会下载 Chromium，也不会携带 Playwright、Puppeteer 或第二套 Raw CDP 自动化实现。
+Browser Resource 让人和 Agent 在 Farming 中查看、操作同一个网页。进入 **插件 → 浏览器**，可以选择本机已经安装的 Chromium 系浏览器、显式安装与当前 `agent-browser` 版本匹配的 Farming 受管 Chromium，或填写用户管理的回环 CDP Endpoint，再启用 Browser。Farming 的正常安装、更新和启动只会准备版本锁定的 `agent-browser` Runtime，不会自动下载 Chromium，也不会携带 Playwright、Puppeteer 或第二套 Raw CDP 自动化实现。
 
 使用本地来源时，同一 Project 的 Browser Resource 共享 Farming 拥有的浏览器进程、隔离 Profile、登录态和 Browser Session。使用外部 CDP 时，它们共享连接到外部 Owner 浏览器、Profile 和登录态的 Session；Farming 只拥有自己创建的标签页与连接。两种来源下，每个 Resource 都是独立可见的标签页。用户可以在 Viewer 中导航、点击、输入和滚动，Agent 则通过 `farming capabilities` 发现能力，并用 `farming browser` 完成结构化导航、交互、检查、调试和 Project 文件传输。Browser MCP 只在调用方明确配置时启用，不会自动挂到每个 Agent 上。
 
@@ -68,7 +68,7 @@ Search 同时覆盖当前 Project、Live Agent 和可恢复的 Provider Session�
   <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.png" alt="在手机上回到仍在运行的 Farming Code Agent" width="320">
 </p>
 
-[手机端指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/mobile-guide.zh_cn.md)
+[Farming Code 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md)
 
 ## 了解本机 Agent 的 Token 活动
 
@@ -88,7 +88,7 @@ Farming CRT 的 **Billing** 使用同一份用量结果，同时保留控制室�
   <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/06-crt-billing-days.png" alt="Farming CRT 的 Token 热力图、选中日期详情和 Provider Channel" width="900">
 </p>
 
-[跨界面 Usage 数据说明](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.zh_cn.md) · [Farming Code Usage 指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md#理解本地-token-用量)
+[Farming Code 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md) · [Farming CRT 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md)
 
 ## 支持的 Agent
 
@@ -116,7 +116,7 @@ Farming 控制开发机上的真实进程、终端和文件。默认安装使用
 
 ## 版本与下一步
 
-版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。对于 npm 与 Bundle 更新，**设置 → 更新** 使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。
+版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。npm 安装可以在 **设置 → 更新** 中使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。源码、Standalone 与 App Bundle 不使用应用内自更新，应通过各自的手动部署流程升级。
 
 手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
 
@@ -128,8 +128,8 @@ farming daemon
 继续了解：
 
 - [安装、更新与常用命令](https://github.com/zhuwenzhuang/farming/blob/main/README.zh_cn.md)
-- [Farming Code 完整指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md)
-- [Farming CRT 完整指南](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md)
+- [Farming Code 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.zh_cn.md)
+- [Farming CRT 产品页面](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.zh_cn.md)
 - [ACP 运行时](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/acp-runtime.zh_cn.md)
 - [Review 基础](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/review-foundation.zh_cn.md)
 - [贡献指南](https://github.com/zhuwenzhuang/farming/blob/main/CONTRIBUTING.zh_cn.md)

@@ -37,11 +37,11 @@ Farming preserves the real capabilities of each CLI. It does not disguise a Term
 
 Both interfaces connect to the same backend sessions. Switching between Code and CRT does not restart or duplicate an Agent.
 
-[Farming Code guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md) · [Farming CRT guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md) · [Cross-interface capability overview](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.md)
+[Farming Code product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md) · [Farming CRT product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md) · [Cross-interface capability overview](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.md)
 
 ## Share One Browser Between the Person and Agent
 
-Browser Resources let a person and Agent view and operate the same web page inside Farming. Open **Plugins → Browser**, select an installed Chromium-based system browser or enter a user-managed loopback CDP endpoint, then explicitly enable Browser. Farming automatically prepares and verifies a version-locked `agent-browser` runtime, but it does not download Chromium or ship Playwright, Puppeteer, or a second raw-CDP automation implementation.
+Browser Resources let a person and Agent view and operate the same web page inside Farming. Open **Plugins → Browser** to select an installed Chromium-based system browser, explicitly install a Farming-managed Chromium matched to the current `agent-browser` version, or enter a user-managed loopback CDP endpoint, then enable Browser. Normal Farming installation, update, and startup prepare only the version-locked `agent-browser` runtime; they never download Chromium automatically or ship Playwright, Puppeteer, or a second raw-CDP automation implementation.
 
 With a local source, Browser Resources in one Project share a Farming-owned browser process, isolated profile, login state, and Browser Session. With external CDP, they share a Session connected to the external owner's browser, profile, and login state; Farming owns only the tabs it creates and the connection. In both cases, each Resource remains a separately visible tab. The person can navigate, click, type, and scroll in the Viewer. The Agent discovers the capability with `farming capabilities`, then uses `farming browser` for structured navigation, interaction, inspection, debugging, and Project file transfer. Browser MCP is enabled only when a caller explicitly configures it and is not mounted into every Agent automatically.
 
@@ -68,7 +68,7 @@ Phone and narrow desktop windows use the same compact layout, focusing one Chat,
   <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.png" alt="Returning to a running Farming Code Agent from a phone" width="320">
 </p>
 
-[Mobile guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/mobile-guide.md)
+[Farming Code product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md)
 
 ## Understand Local Agent Token Activity
 
@@ -88,7 +88,7 @@ Farming CRT uses the same usage result in **Billing**, with control-room-style s
   <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/crt/assets/06-crt-billing-days.png" alt="Farming CRT token heatmap, selected-day detail, and provider channels" width="900">
 </p>
 
-[Cross-interface Usage data notes](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/README.md) · [Farming Code Usage guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md#understand-local-token-usage)
+[Farming Code product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md) · [Farming CRT product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md)
 
 ## Supported Agents
 
@@ -116,7 +116,7 @@ Farming controls real processes, terminals, and files on the development machine
 
 ## Releases and Next Steps
 
-Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). For npm and Bundle updates, **Settings → Updates** uses a two-stage flow: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package.
+Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). npm installations can use the two-stage flow in **Settings → Updates**: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package. Source checkouts, standalone executables, and app bundles do not use in-app self-update and must follow their manual deployment path.
 
 For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
 
@@ -128,8 +128,8 @@ farming daemon
 Continue with:
 
 - [Installation, updates, and useful commands](https://github.com/zhuwenzhuang/farming/blob/main/README.md)
-- [Complete Farming Code guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md)
-- [Complete Farming CRT guide](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md)
+- [Farming Code product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/README.md)
+- [Farming CRT product page](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/crt/README.md)
 - [ACP runtime](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/acp-runtime.md)
 - [Review foundation](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/review-foundation.md)
 - [Contributing guide](https://github.com/zhuwenzhuang/farming/blob/main/CONTRIBUTING.md)
