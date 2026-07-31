@@ -4,7 +4,7 @@ English version: [Farming 2: A Browser Workbench for AI Coding Agents](English)
 
 **Farming Code 是一个开源、自托管的浏览器工作区，用来在开发机上运行和监督 Codex、Claude Code、OpenCode 及其他 AI Coding Agent。** 它是 Farming 2 的默认界面；Agent、PTY、代码和 Git 状态留在你的开发机上，浏览器把结构化 Chat、真实 Terminal、Project Files、Review、History 和运行状态组织到同一个可以持续返回的工作现场。
 
-[开源仓库](https://github.com/zhuwenzhuang/farming) · [最新发布](https://github.com/zhuwenzhuang/farming/releases/latest) · [完整产品文档](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
+[开源仓库](https://github.com/zhuwenzhuang/farming) · [最新发布](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32) · [完整产品文档](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
 ## 60 秒开始
 
@@ -41,13 +41,19 @@ Farming 保留各个 CLI 的真实能力，不把 Terminal 截图伪装成网页
 
 ## 人和 Agent 共享同一个浏览器
 
-Browser Resource 让人和 Agent 在 Farming 中查看、操作同一个网页。进入 **插件 → 浏览器**，可以选择本机已经安装的 Chromium 系浏览器、显式安装与当前 `agent-browser` 版本匹配的 Farming 受管 Chromium，或填写用户管理的回环 CDP Endpoint，再启用 Browser。Farming 的正常安装、更新和启动只会准备版本锁定的 `agent-browser` Runtime，不会自动下载 Chromium，也不会携带 Playwright、Puppeteer 或第二套 Raw CDP 自动化实现。
+Browser Resource 让人和 Agent 在 Farming 中查看、操作同一个网页。Browser 默认关闭；进入 **插件 → 浏览器**，可以选择 Farming 发现到的本机 Chromium 系浏览器，或始终可见的 **Isolated Browser**。普通用户界面不暴露 Raw CDP 配置。已选择的本机浏览器消失时，Browser 会明确变为不可用，不会静默切换到另一份本机安装或隔离来源。
 
-使用本地来源时，同一 Project 的 Browser Resource 共享 Farming 拥有的浏览器进程、隔离 Profile、登录态和 Browser Session。使用外部 CDP 时，它们共享连接到外部 Owner 浏览器、Profile 和登录态的 Session；Farming 只拥有自己创建的标签页与连接。两种来源下，每个 Resource 都是独立可见的标签页。用户可以在 Viewer 中导航、点击、输入和滚动，Agent 则通过 `farming capabilities` 发现能力，并用 `farming browser` 完成结构化导航、交互、检查、调试和 Project 文件传输。Browser MCP 只在调用方明确配置时启用，不会自动挂到每个 Agent 上。
+每个存活 Agent 拥有自己的 Browser Resource。同一 Agent、同一 Browser Source 下的多个 Resource，是同一个 `agent-browser` Session 中的带标签 Tab；不同 Agent 不共享 Session、Profile、Cookie 或 Storage。使用 Isolated Browser 时，Agent 可见的 Computer 是唯一容器和桌面 Owner；Farming 显式准备版本锁定的 Computer Image 与 Linux Chromium Cache，通过宿主回环 Relay 连接同一份锁定版 `agent-browser`。停止 Browser 会关闭 Tab 与 Browser Session，但不会隐藏或删除 Agent 的 Computer。
 
-Docker 内的 Chrome 也走同一条路径：由用户或 Agent 管理容器与浏览器，只把 CDP 通过安全 Tunnel 暴露到 Farming 机器的回环地址。Farming 不访问 Docker Socket、不选择镜像、不管理容器，也不会关闭外部浏览器进程。
+用户可以在 Viewer 中导航、点击、输入和滚动。Browser 启用后，新建 ACP Session 会自动获得对应的结构化 Browser 能力；Terminal Agent 通过 `farming capabilities` 与 `farming browser` 发现并操作同一身份。Farming 的正常安装、更新和启动只准备版本锁定的 `agent-browser` Runtime，不会自动下载 Chromium；准备 Isolated Browser 是显式操作，并在 Docker 不可用时直接说明要求。Farming 不在 Production Package 中加入 Playwright、Puppeteer、WebDriver 或第二套 Raw CDP 实现。
 
-[Farming Browser Agent CLI](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/browser-agent-cli.zh_cn.md) · [连接外部 CDP](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/external-cdp-browser.zh_cn.md) · [插件与 Extension 模型](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/extension-model.zh_cn.md)
+[Farming Browser Agent CLI](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/browser-agent-cli.zh_cn.md) · [Computer 与隔离 Browser](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/computer-use.zh_cn.md) · [插件与 Extension 模型](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/extension-model.zh_cn.md)
+
+## 查看 Agent Home 中的扩展
+
+**插件 → 扩展**按 Agent Home 展示 Farming 能够从 Provider 原生目录中确认的 Skill、MCP、Hook、Plugin 与 Command。它支持 Agent Plugins v1，以及 Codex、Claude 和 Qoder 等原生布局；每一项都保留相对 Home 的来源文件，并可直接在现有 Home 编辑器中打开。
+
+第一版目录刻意保持只读。Farming 只在 Provider 原生配置明确给出时显示“已启用”或“已停用”，其余显示“已配置”；它不维护第二套 Enablement、不推测 Runtime 是否正在运行，也不会展示 Provider 可能忽略的假开关。即使对应 CLI 当前不可执行，已经注册的 Home 仍然可见。
 
 ## 围绕一个任务理解、介入和 Review
 
@@ -62,7 +68,7 @@ Search 同时覆盖当前 Project、Live Agent 和可恢复的 Provider Session�
 
 关闭页面不会终止 Agent。独立 Native PTY Host 可以在 Farming Server 正常重启时继续持有受支持的实时 Terminal；浏览器回来后会重新连接并恢复权威屏幕状态。
 
-手机端与窄桌面窗口使用同一套紧凑布局，一次聚焦一个 Chat、Terminal 或 File。它适合检查进度、切换 Agent、阅读结果或补一句短输入，而不是把桌面 IDE 硬塞进窄屏幕。
+手机端与窄桌面窗口使用同一套紧凑布局，一次聚焦一个 Chat、Terminal 或 File。它适合检查进度、切换 Agent、阅读结果或补一句短输入，而不是把桌面 IDE 硬塞进窄屏幕。回归套件现已覆盖 iPhone WebKit 下的长 Chat、Terminal 往返、文件、Permission、Authentication、Fork 与后台连续性等 Production-shaped 场景。
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.png" alt="在手机上回到仍在运行的 Farming Code Agent" width="320">
@@ -116,7 +122,7 @@ Farming 控制开发机上的真实进程、终端和文件。默认安装使用
 
 ## 版本与下一步
 
-版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。npm 安装可以在 **设置 → 更新** 中使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。源码、Standalone 与 App Bundle 不使用应用内自更新，应通过各自的手动部署流程升级。
+版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32)。npm 安装可以在 **设置 → 更新** 中使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。源码、Standalone 与 App Bundle 不使用应用内自更新，应通过各自的手动部署流程升级。
 
 手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
 

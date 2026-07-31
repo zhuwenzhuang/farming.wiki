@@ -4,7 +4,7 @@
 
 **Farming Code is an open-source, self-hosted browser workspace for running and supervising Codex, Claude Code, OpenCode, and other AI coding agents on a development machine.** It is the default Farming 2 interface. Agents, PTYs, code, and Git state stay on that machine, while the browser organizes structured Chat, real Terminals, Project Files, Review, History, and runtime signals into one work site you can keep returning to.
 
-[Open-source repository](https://github.com/zhuwenzhuang/farming) · [Latest release](https://github.com/zhuwenzhuang/farming/releases/latest) · [Complete product documentation](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
+[Open-source repository](https://github.com/zhuwenzhuang/farming) · [Latest release](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32) · [Complete product documentation](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
 ## Start in 60 Seconds
 
@@ -41,13 +41,19 @@ Both interfaces connect to the same backend sessions. Switching between Code and
 
 ## Share One Browser Between the Person and Agent
 
-Browser Resources let a person and Agent view and operate the same web page inside Farming. Open **Plugins → Browser** to select an installed Chromium-based system browser, explicitly install a Farming-managed Chromium matched to the current `agent-browser` version, or enter a user-managed loopback CDP endpoint, then enable Browser. Normal Farming installation, update, and startup prepare only the version-locked `agent-browser` runtime; they never download Chromium automatically or ship Playwright, Puppeteer, or a second raw-CDP automation implementation.
+Browser Resources let a person and Agent view and operate the same web page inside Farming. Browser is disabled by default. In **Plugins → Browser**, choose a discovered local Chromium-based browser or the always-visible **Isolated Browser** source. The ordinary product UI does not expose raw CDP configuration. If the selected local executable disappears, Browser becomes explicitly unavailable instead of silently selecting another local installation or switching to the isolated source.
 
-With a local source, Browser Resources in one Project share a Farming-owned browser process, isolated profile, login state, and Browser Session. With external CDP, they share a Session connected to the external owner's browser, profile, and login state; Farming owns only the tabs it creates and the connection. In both cases, each Resource remains a separately visible tab. The person can navigate, click, type, and scroll in the Viewer. The Agent discovers the capability with `farming capabilities`, then uses `farming browser` for structured navigation, interaction, inspection, debugging, and Project file transfer. Browser MCP is enabled only when a caller explicitly configures it and is not mounted into every Agent automatically.
+Each live Agent owns its Browser Resources. Resources for the same Agent and Browser source are labeled tabs in one `agent-browser` Session; different Agents never share a Session, profile, cookies, or storage. With Isolated Browser, the Agent's visible Computer is the sole container and desktop owner. Farming explicitly prepares the version-locked Computer image and Linux Chromium cache, then connects the same pinned `agent-browser` through a host-loopback relay. Stopping Browser closes its tabs and Browser Session without hiding or deleting the Agent's Computer.
 
-Chrome running in Docker uses the same path: the user or Agent owns the container and browser, and exposes CDP through a secure tunnel to a loopback address on the Farming machine. Farming does not access the Docker socket, select images, manage containers, or close an externally owned browser process.
+The person can navigate, click, type, and scroll in the Viewer. Once Browser is enabled, new ACP Sessions automatically receive the corresponding structured Browser capability; Terminal Agents discover and operate the same identity through `farming capabilities` and `farming browser`. Normal Farming installation, update, and startup prepare only the pinned `agent-browser` runtime and never download Chromium automatically. Preparing Isolated Browser is an explicit action and states the Docker requirement when Docker is unavailable. Farming does not add Playwright, Puppeteer, WebDriver, or a second raw-CDP implementation to the production package.
 
-[Farming Browser for Agents](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/browser-agent-cli.md) · [Connect an external CDP browser](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/external-cdp-browser.md) · [Plugins and extension model](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/extension-model.md)
+[Farming Browser for Agents](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/browser-agent-cli.md) · [Computer and Isolated Browser](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/computer-use.md) · [Plugins and extension model](https://github.com/zhuwenzhuang/farming/blob/main/docs/products/code/extension-model.md)
+
+## Inspect Extensions in Agent Homes
+
+**Plugins → Extensions** groups the Skills, MCP servers, Hooks, Plugins, and Commands that Farming can confirm from each provider-owned Agent Home. It understands Agent Plugins v1 together with native Codex, Claude, and Qoder layouts. Every item retains its Home-relative source file and can open directly in the existing Agent Home editor.
+
+The first catalog is deliberately read-only. Farming shows **Enabled** or **Disabled** only when the provider's native configuration explicitly states that value; otherwise it shows **Configured**. It does not keep a parallel enablement database, infer runtime activity, or display switches that a provider may ignore. Registered Homes remain visible even when their CLI is currently unavailable.
 
 ## Understand, Intervene, and Review One Task
 
@@ -62,7 +68,7 @@ Search covers current Projects, live Agents, and resumable provider sessions. Hi
 
 Closing the page does not stop an Agent. A separate native PTY host can retain supported live Terminals across a normal Farming server restart. The browser reconnects and restores the authoritative screen when you return.
 
-Phone and narrow desktop windows use the same compact layout, focusing one Chat, Terminal, or File at a time. It is designed for checking progress, switching Agents, reading a result, or sending a short intervention—not for squeezing a desktop IDE into a narrow screen.
+Phone and narrow desktop windows use the same compact layout, focusing one Chat, Terminal, or File at a time. It is designed for checking progress, switching Agents, reading a result, or sending a short intervention—not for squeezing a desktop IDE into a narrow screen. The regression suite now covers production-shaped iPhone WebKit flows for long Chat, Terminal switching, Files, permissions, authentication, Fork, and background continuity.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/zhuwenzhuang/farming/main/docs/products/code/assets/05-mobile-agent-chat.png" alt="Returning to a running Farming Code Agent from a phone" width="320">
@@ -116,7 +122,7 @@ Farming controls real processes, terminals, and files on the development machine
 
 ## Releases and Next Steps
 
-Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). npm installations can use the two-stage flow in **Settings → Updates**: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package. Source checkouts, standalone executables, and app bundles do not use in-app self-update and must follow their manual deployment path.
+Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32). npm installations can use the two-stage flow in **Settings → Updates**: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package. Source checkouts, standalone executables, and app bundles do not use in-app self-update and must follow their manual deployment path.
 
 For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
 
