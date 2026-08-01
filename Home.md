@@ -4,7 +4,7 @@ English version: [Farming 2: A Browser Workbench for AI Coding Agents](English)
 
 **Farming Code 是一个开源、自托管的浏览器工作区，用来在开发机上运行和监督 Codex、Claude Code、OpenCode 及其他 AI Coding Agent。** 它是 Farming 2 的默认界面；Agent、PTY、代码和 Git 状态留在你的开发机上，浏览器把结构化 Chat、真实 Terminal、Project Files、Review、History 和运行状态组织到同一个可以持续返回的工作现场。
 
-[开源仓库](https://github.com/zhuwenzhuang/farming) · [最新发布](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32) · [完整产品文档](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
+[开源仓库](https://github.com/zhuwenzhuang/farming) · [最新发布](https://github.com/zhuwenzhuang/farming/releases/latest) · [完整产品文档](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
 ## 60 秒开始
 
@@ -122,7 +122,7 @@ Farming 控制开发机上的真实进程、终端和文件。默认安装使用
 
 ## 版本与下一步
 
-版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32)。npm 安装可以在 **设置 → 更新** 中使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。源码、Standalone 与 App Bundle 不使用应用内自更新，应通过各自的手动部署流程升级。
+版本特定的变化、校验结果和构建产物统一放在 [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest)。npm 安装可以在 **设置 → 更新** 中使用两阶段流程：先把新版本及其版本锁定的 Codex、Claude Code 和 `agent-browser` 启动依赖下载、校验到独立 Staging，当前服务继续运行；只有用户再点击 **重启并应用** 才会应用新版本并重启。如果准备失败，旧服务保持不变；如果 npm 目录切换失败，Farming 会恢复旧包。源码、Standalone 与 App Bundle 不使用应用内自更新，应通过各自的手动部署流程升级。
 
 手动升级时先完成安装，只有安装成功后再让 daemon 切换到新版本：
 

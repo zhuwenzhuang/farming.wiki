@@ -4,7 +4,7 @@
 
 **Farming Code is an open-source, self-hosted browser workspace for running and supervising Codex, Claude Code, OpenCode, and other AI coding agents on a development machine.** It is the default Farming 2 interface. Agents, PTYs, code, and Git state stay on that machine, while the browser organizes structured Chat, real Terminals, Project Files, Review, History, and runtime signals into one work site you can keep returning to.
 
-[Open-source repository](https://github.com/zhuwenzhuang/farming) · [Latest release](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32) · [Complete product documentation](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
+[Open-source repository](https://github.com/zhuwenzhuang/farming) · [Latest release](https://github.com/zhuwenzhuang/farming/releases/latest) · [Complete product documentation](https://github.com/zhuwenzhuang/farming/tree/main/docs/products)
 
 ## Start in 60 Seconds
 
@@ -122,7 +122,7 @@ Farming controls real processes, terminals, and files on the development machine
 
 ## Releases and Next Steps
 
-Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/tag/v2.2.32). npm installations can use the two-stage flow in **Settings → Updates**: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package. Source checkouts, standalone executables, and app bundles do not use in-app self-update and must follow their manual deployment path.
+Version-specific changes, verification results, and build artifacts live in the [Latest Release](https://github.com/zhuwenzhuang/farming/releases/latest). npm installations can use the two-stage flow in **Settings → Updates**: **Prepare** downloads and verifies the new version plus its version-locked Codex, Claude Code, and `agent-browser` startup dependencies in separate staging while the current service stays available; only **Restart to update** applies the new version and restarts Farming. A preparation failure leaves the old service untouched, and a failed npm directory switch restores the previous package. Source checkouts, standalone executables, and app bundles do not use in-app self-update and must follow their manual deployment path.
 
 For a manual upgrade, finish the install first and ask the daemon to switch only after installation succeeds:
 
