@@ -16,7 +16,7 @@ farming daemon
 
 ## 文档
 
-- [中文在线文档](https://zhuwenzhuang.github.io/farming/)
+- [中文在线文档](https://zhuwenzhuang.github.io/farming/cn/)
 - [快速开始](https://zhuwenzhuang.github.io/farming/cn/get-started/quickstart)
 - [Farming Code](https://zhuwenzhuang.github.io/farming/cn/code/overview)
 - [Farming CRT](https://zhuwenzhuang.github.io/farming/cn/crt/overview)
